@@ -35,7 +35,7 @@ non-linux
 #load the module
 insmod kexec-mod.ko
 
-#load a file (eg 
+#load a file (eg https://github.com/HTC-Leo-Revival-Project/fb_fun/ thanks Leandro)
 LD_PRELOAD=/data/app/MAINAPP/redir.so kexec --atags -d -x -y -l fbfun.bin
 
 #jump to it
