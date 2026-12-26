@@ -8,5 +8,23 @@ files that are almost, but not quite, exact copies of in-tree functionality.
 Some hacks are still needed of course, but at least you can easily see what
 they are. The hacks are currently tuned for 3.8 x86 and arm kernels.
 
+```
+#basic steps for BCM
+#set CROSS_COMPILE
+#get linux 3.0.56
+#disable CONFIG_ARM_UNWIND (aeabi unwind not on PAX)
+#make CONFIG_LOCALVERSION empty
+#enable CONFIG_MODULE_UNLOAD
+#disable CONFIG_MODVERSIONS
+#get an ARCH=arm config, build it out
+
+KDIR=/root/linux-3.0.56/ ARCH=arm make
+```
+
 `user/`: build `redir.so` that acts as an LD_PRELOAD interposer for syscall()
 and reboot() libc.so calls to allow use of unpatched `kexec-tools`.
+
+```
+#basic steps for BCM
+CC=${CROSS_COMPILE}gcc make
+```

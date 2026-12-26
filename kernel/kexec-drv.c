@@ -12,6 +12,11 @@ static void (*kernel_restart_prepare_ptr)(char*);
 static void (*soft_restart_ptr)(unsigned long);
 static int  (*memblock_is_region_memory_ptr)(phys_addr_t, phys_addr_t);
 
+void (*setup_mm_for_reboot_ptr)(char);
+void (*cpu_proc_fin_ptr)(void);
+void (*cpu_reset_ptr)(unsigned long);
+void (*kmsg_dump_ptr)(enum kmsg_dump_reason);
+
 void machine_shutdown(void)
 {
 	machine_shutdown_ptr();
@@ -70,7 +75,11 @@ kexecmod_init(void)
 	    || !(soft_restart_ptr = ksym("soft_restart"))
 	    || !(memblock_is_region_memory_ptr = ksym("memblock_is_region_memory"))
 #endif
-	    || !(kernel_restart_prepare_ptr = ksym("kernel_restart_prepare")))
+            || !(kernel_restart_prepare_ptr = ksym("kernel_restart_prepare"))
+            || !(setup_mm_for_reboot_ptr = ksym("setup_mm_for_reboot"))
+            || !(cpu_proc_fin_ptr = ksym("cpu_v6_proc_fin"))
+            || !(cpu_reset_ptr = ksym("cpu_v6_reset"))
+            || !(kmsg_dump_ptr = ksym("kmsg_dump")))
 		return -ENOENT;
 
 	maj = register_chrdev(0, "kexec", &fops);
