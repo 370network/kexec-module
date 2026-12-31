@@ -346,6 +346,8 @@ static int kimage_is_destination_range(struct kimage *image,
 					unsigned long end)
 {
 	unsigned long i;
+	start += 0x40000000UL;
+	end += 0x40000000UL;
 
 	for (i = 0; i < image->nr_segments; i++) {
 		unsigned long mstart, mend;
@@ -714,7 +716,7 @@ static struct page *kimage_alloc_page(struct kimage *image,
 	 */
 	list_for_each_entry(page, &image->dest_pages, lru) {
 		addr = page_to_pfn(page) << PAGE_SHIFT;
-		if (addr == destination) {
+		if (0x40000000UL + addr == destination) {
 			list_del(&page->lru);
 			return page;
 		}
@@ -736,7 +738,7 @@ static struct page *kimage_alloc_page(struct kimage *image,
 		addr = page_to_pfn(page) << PAGE_SHIFT;
 
 		/* If it is the destination page we want use it */
-		if (addr == destination)
+		if (0x40000000UL + addr == destination)
 			break;
 
 		/* If the page is not a destination page use it */
@@ -749,7 +751,7 @@ static struct page *kimage_alloc_page(struct kimage *image,
 		 * See if there is already a source page for this
 		 * destination page.  And if so swap the source pages.
 		 */
-		old = kimage_dst_used(image, addr);
+		old = kimage_dst_used(image, 0x40000000UL + addr);
 		if (old) {
 			/* If so move it */
 			unsigned long old_addr;

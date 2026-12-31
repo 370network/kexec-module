@@ -43,8 +43,6 @@ LD_PRELOAD=/data/app/MAINAPP/redir.so kexec -d -x -y -e
 ```
 
 linux (eg original kernel dump from /dev/block/mtdblock3) + gzipped initrd from /dev/block/mtdblock4
-
-loading bigger files seems to fail (or it just fails when loading from the SD card?)
 ```
 #the pax kernel and ramdisk are in the uImage format, so strip the header and use the rest
 # dd if=mtdblock3.img of=zImage bs=64 skip=1
